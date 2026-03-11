@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Footwear | Hafiz Shoes Elite</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+    <nav class="glass navbar">
+        <div class="container nav-container">
+            <div class="logo font-orbitron">AURA</div>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <i data-lucide="menu"></i>
+            </div>
+
+            <div class="nav-links">
+                <a href="#" class="i18n" data-key="nav-collection">Collection</a>
+                <a href="#" class="i18n" data-key="nav-innovation">Innovation</a>
+                <a href="#" class="i18n" data-key="nav-aura-scan">Aura-Scan</a>
+            </div>
+
+            <div class="nav-actions">
+                <select id="lang-switcher" class="glass">
+                    <option value="en">English</option>
+                    <option value="ur">اردو</option>
+                    <option value="ar">العربية</option>
+                </select>
+                <div id="admin-toggle" title="Founder's Portal">
+                    <i data-lucide="plus-square" style="color: var(--accent-cyan);"></i>
+                </div>
+                <div class="cart-icon-wrapper" id="cart-toggle">
+                    <i data-lucide="shopping-bag" style="color: white;"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Upload Modal -->
+    <div class="modal-overlay" id="admin-modal">
+        <div class="modal-content glass">
+            <h2 class="font-orbitron i18n" data-key="admin-title" style="margin-bottom: 25px;">Aura-Admin Portal</h2>
+            <form id="upload-form">
+                <label class="i18n" data-key="admin-label-name">Product Name</label>
+                <input type="text" id="p-name" placeholder="e.g. Nebula Strike" required>
+                <label class="i18n" data-key="admin-label-price">Price ($)</label>
+                <input type="number" id="p-price" placeholder="299" required>
+                <label class="i18n" data-key="admin-label-image">Shoe Image (Local File)</label>
+                <input type="file" id="p-image-file" accept="image/*" required>
+
+                <label>Description</label>
+                <textarea id="p-desc" placeholder="Futuristic shoe description..." required
+                    style="width: 100%; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); color: white; padding: 10px; margin-bottom: 20px;"></textarea>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div>
+                        <label>Weight</label>
+                        <input type="text" id="p-weight" placeholder="e.g. 200g">
+                    </div>
+                    <div>
+                        <label>Material</label>
+                        <input type="text" id="p-material" placeholder="e.g. Nano-Silk">
+                    </div>
+                </div>
+                <label>Sole Technology</label>
+                <input type="text" id="p-sole" placeholder="e.g. Pulse-React">
+
+                <button type="submit" class="btn-primary i18n" data-key="admin-btn-submit"
+                    style="width: 100%;">Initialize Design</button>
+            </form>
+            <button onclick="document.getElementById('admin-modal').classList.remove('active')" class="i18n"
+                data-key="admin-btn-abort"
+                style="background: transparent; border: none; color: var(--text-secondary); cursor: pointer; margin-top: 15px; width: 100%;">Abort
+                Connection</button>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content glass">
+            <h2 class="font-orbitron" style="margin-bottom: 25px;">Finalize Sync</h2>
+            <form id="checkout-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Holo-Mail (Email)" required>
+                <input type="text" placeholder="Quantum Address" required>
+                <button type="submit" class="btn-primary" style="width: 100%;">Process Payment</button>
+            </form>
+            <button onclick="document.getElementById('checkout-modal').classList.remove('active')"
+                style="background: transparent; border: none; color: var(--text-secondary); cursor: pointer; margin-top: 15px; width: 100%;">Return
+                to Collection</button>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <aside class="cart-sidebar glass" id="cart-sidebar">
+        <h2 class="font-orbitron i18n" data-key="cart-title">Your Arsenal</h2>
+        <div id="cart-items" style="margin: 30px 0; max-height: 60vh; overflow-y: auto;">
+            <p class="i18n" data-key="cart-empty" style="color: var(--text-secondary); text-align: center;">Your cart is
+                void.</p>
+        </div>
+        <div style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <span class="i18n" data-key="cart-total-label">Total Credits:</span>
+                <span id="cart-total" style="color: var(--accent-cyan); font-weight: bold;">$0</span>
+            </div>
+            <button class="btn-primary i18n" data-key="cart-btn-checkout" style="width: 100%;"
+                id="checkout-btn">Initiate Checkout</button>
+        </div>
+        <button onclick="document.getElementById('cart-sidebar').classList.remove('active')"
+            style="margin-top: 20px; color: var(--text-secondary); background: none; border: none; cursor: pointer;">Close
+            Sidebar</button>
+    </aside>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="flex-center hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1 class="glow-text i18n" data-key="hero-title">Step
+                        into<br><span class="eternity-text">Eternity</span>
+                    </h1>
+                    <p class="i18n hero-desc" data-key="hero-desc">Experience the first
+                        footwear ecosystem integrated with Biometric Sync and Terrain Shifting technology.</p>
+                    <button class="glass i18n hero-cta" data-key="hero-cta">Explore
+                        Collection</button>
+                </div>
+                <div class="hero-visual flex-center">
+                    <div class="aura-glow"></div>
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Hero Shoe"
+                        class="animate-float hero-shoe-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- The "Slow Sliding" Product Slider -->
+        <section id="collection" class="collection-section">
+            <div class="container collection-header">
+                <h2 class="font-orbitron i18n" data-key="section-collection">The Core Series</h2>
+                <div class="header-line"></div>
+            </div>
+
+            <div class="slider-wrapper" id="slider">
+                <!-- Products will be injected by JS or hardcoded for layout -->
+                <div class="glass-card" style="min-width: 300px; height: 400px; padding: 20px;">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a"
+                        style="width: 100%; height: 250px; object-fit: contain;">
+                    <h3 style="margin-top: 20px;">Nebula-X</h3>
+                    <p style="color: var(--accent-cyan);">$299</p>
+                </div>
+                <!-- Duplicate for test -->
+                <div class="glass-card" style="min-width: 300px; height: 400px; padding: 20px;">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa"
+                        style="width: 100%; height: 250px; object-fit: contain;">
+                    <h3 style="margin-top: 20px;">Solar Glide</h3>
+                    <p style="color: var(--accent-cyan);">$249</p>
+                </div>
+                <div class="glass-card" style="min-width: 300px; height: 400px; padding: 20px;">
+                    <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86"
+                        style="width: 100%; height: 250px; object-fit: contain;">
+                    <h3 style="margin-top: 20px;">Lunar Trek</h3>
+                    <p style="color: var(--accent-cyan);">$320</p>
+                </div>
+                <div class="glass-card" style="min-width: 300px; height: 400px; padding: 20px;">
+                    <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77"
+                        style="width: 100%; height: 250px; object-fit: contain;">
+                    <h3 style="margin-top: 20px;">Cyber Pulse</h3>
+                    <p style="color: var(--accent-cyan);">$275</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Innovation: Aura-Scan (World-First Concept) -->
+        <section id="aura-scan" class="flex-center scan-section">
+            <div class="container scan-container">
+                <div class="scan-visual glass">
+                    <div class="scan-line"></div>
+                    <i data-lucide="footprints" class="scan-icon"></i>
+                    <p class="scan-status">CALIBRATING FIT...</p>
+                </div>
+                <div class="scan-content">
+                    <h2 class="glow-text i18n" data-key="scan-title">Aura-Scan AI</h2>
+                    <p class="i18n scan-desc" data-key="scan-desc">The
+                        world's first biometric visualizer. Our
+                        proprietary AI analyzes your foot's pressure points in real-time to suggest the perfect
+                        architecture for your stride.</p>
+                    <div class="scan-stats">
+                        <div class="glass-card scan-stat-card">
+                            <h4 class="stat-value">99.8%</h4>
+                            <p class="i18n stat-label" data-key="scan-stat-1">Fit Accuracy</p>
+                        </div>
+                        <div class="glass-card scan-stat-card">
+                            <h4 class="stat-value">MIL-STD</h4>
+                            <p class="i18n stat-label" data-key="scan-stat-2">Comfort Grade</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Innovation: Step-Sync Terrain Shifter -->
+        <section id="step-sync" class="sync-section">
+            <div class="container sync-container">
+                <h2 class="glow-text i18n" data-key="sync-title">Step-Sync™ Terrain Shifter</h2>
+                <p class="i18n sync-desc" data-key="sync-desc">Observe how Aura Footwear
+                    adapts its atomic structure to different planetary terrains. Click a terrain to sync.</p>
+
+                <div class="terrain-controls flex-center">
+                    <button class="glass terrain-btn active" data-terrain="cyber">Cyber Street</button>
+                    <button class="glass terrain-btn" data-terrain="volcanic">Volcanic Trail</button>
+                    <button class="glass terrain-btn" data-terrain="lunar">Lunar Track</button>
+                </div>
+
+                <div class="terrain-preview glass">
+                    <div id="terrain-bg"></div>
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" id="terrain-shoe"
+                        class="terrain-shoe-img">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass footer-section">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="logo font-orbitron">AURA</div>
+                    <p class="i18n" data-key="hero-desc">Experience the first footwear ecosystem integrated with
+                        Biometric Sync and Terrain Shifting technology.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 class="font-orbitron i18n" data-key="footer-quick-links">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" class="i18n" data-key="link-home">Home</a></li>
+                        <li><a href="#collection" class="i18n" data-key="nav-collection">Collection</a></li>
+                        <li><a href="#aura-scan" class="i18n" data-key="nav-aura-scan">Aura-Scan</a></li>
+                        <li><a href="about-us.html" class="i18n" data-key="link-about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="font-orbitron i18n" data-key="footer-support">Support</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html" class="i18n" data-key="link-privacy">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html" class="i18n" data-key="link-terms">Terms of Service</a></li>
+                        <li><a href="refund-policy.html" class="i18n" data-key="link-refund">Refund Policy</a></li>
+                        <li><a href="contact-us.html" class="i18n" data-key="link-contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="font-orbitron i18n" data-key="footer-contact">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li><i data-lucide="mail"></i> nexus@aura-hafiz.com</li>
+                        <li><i data-lucide="phone"></i> +92 300 1234567</li>
+                        <li><i data-lucide="map-pin"></i> Quantum Heights, Karachi</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">Hafiz Shoes Elite Edition © 2026</p>
+                <div class="footer-socials">
+                    <i data-lucide="instagram"></i>
+                    <i data-lucide="twitter"></i>
+                    <i data-lucide="facebook"></i>
+                    <i data-lucide="linkedin"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

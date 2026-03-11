@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Aura Footwear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+    <nav class="glass navbar">
+        <div class="container nav-container">
+            <div class="logo font-orbitron">AURA</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i data-lucide="menu"></i>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="i18n" data-key="link-home">Home</a>
+                <a href="index.html#collection" class="i18n" data-key="nav-collection">Collection</a>
+                <a href="index.html#aura-scan" class="i18n" data-key="nav-aura-scan">Aura-Scan</a>
+            </div>
+            <div class="nav-actions">
+                <select id="lang-switcher" class="glass">
+                    <option value="en">English</option>
+                    <option value="ur">اردو</option>
+                    <option value="ar">العربية</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-page">
+        <div class="container">
+            <div class="content-header">
+                <h1 class="font-orbitron glow-text i18n" data-key="contact-title">Connect with Aura</h1>
+                <p class="i18n" data-key="contact-desc">Reach out to our support nexus for any inquiries regarding your
+                    footwear sync or technical issues.</p>
+            </div>
+            <div class="content-body glass">
+                <form id="contact-form-page">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Holo-Mail (Email)" required>
+                    </div>
+                    <input type="text" placeholder="Subject" required>
+                    <textarea placeholder="Your Message" rows="5"
+                        style="width: 100%; padding: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--glass-border); color: white; border-radius: 8px; margin-bottom: 20px;"></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Transmit Signal</button>
+                </form>
+
+                <div style="margin-top: 50px; border-top: 1px solid var(--glass-border); padding-top: 30px;">
+                    <div class="footer-grid"
+                        style="grid-template-columns: 1fr 1fr; border-top: none; margin-top: 0; padding-top: 0;">
+                        <div class="footer-links">
+                            <h4 class="font-orbitron">Nexus Locations</h4>
+                            <ul class="footer-contact">
+                                <li><i data-lucide="map-pin"></i> Quantum Heights, Karachi</li>
+                                <li><i data-lucide="map-pin"></i> Cyber Plaza, Lahore</li>
+                            </ul>
+                        </div>
+                        <div class="footer-links">
+                            <h4 class="font-orbitron">Direct Frequency</h4>
+                            <ul class="footer-contact">
+                                <li><i data-lucide="mail"></i> nexus@aura-hafiz.com</li>
+                                <li><i data-lucide="phone"></i> +92 300 1234567</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="glass footer-section">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="logo font-orbitron">AURA</div>
+                    <p class="i18n" data-key="hero-desc">Experience the first footwear ecosystem integrated with
+                        Biometric Sync and Terrain Shifting technology.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 class="font-orbitron i18n" data-key="footer-quick-links">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" class="i18n" data-key="link-home">Home</a></li>
+                        <li><a href="index.html#collection" class="i18n" data-key="nav-collection">Collection</a></li>
+                        <li><a href="index.html#aura-scan" class="i18n" data-key="nav-aura-scan">Aura-Scan</a></li>
+                        <li><a href="about-us.html" class="i18n" data-key="link-about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="font-orbitron i18n" data-key="footer-support">Support</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html" class="i18n" data-key="link-privacy">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html" class="i18n" data-key="link-terms">Terms of Service</a></li>
+                        <li><a href="refund-policy.html" class="i18n" data-key="link-refund">Refund Policy</a></li>
+                        <li><a href="contact-us.html" class="i18n" data-key="link-contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        lucide.createIcons();
+        document.getElementById('contact-form-page').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert("Signal Transmitted! Aura support will sync with you shortly.");
+            e.target.reset();
+        });
+    </script>
+</body>
+
+</html>

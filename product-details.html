@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Aura Footwear</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-follower"></div>
+    <nav class="glass navbar">
+        <div class="container nav-container">
+            <div class="logo font-orbitron">AURA</div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i data-lucide="menu"></i>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="i18n" data-key="link-home">Home</a>
+                <a href="index.html#collection" class="i18n" data-key="nav-collection">Collection</a>
+                <a href="index.html#aura-scan" class="i18n" data-key="nav-aura-scan">Aura-Scan</a>
+            </div>
+            <div class="nav-actions">
+                <select id="lang-switcher" class="glass">
+                    <option value="en">English</option>
+                    <option value="ur">اردو</option>
+                    <option value="ar">العربية</option>
+                </select>
+                <div class="cart-icon-wrapper" id="cart-toggle">
+                    <i data-lucide="shopping-bag" style="color: white;"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="product-detail-section">
+        <div class="container" id="product-detail-container">
+            <div class="product-grid">
+                <div class="product-visual glass">
+                    <div class="aura-glow"></div>
+                    <img src="" alt="Product" id="p-detail-image" class="product-image-large animate-float">
+                </div>
+                <div class="product-info">
+                    <h1 id="p-detail-name" class="font-orbitron glow-text">Product Name</h1>
+                    <div id="p-detail-price" class="product-price-tag">$0</div>
+                    <p id="p-detail-desc" class="product-description">Product description loading...</p>
+
+                    <div class="product-specs">
+                        <div class="spec-item">
+                            <span class="spec-label i18n" data-key="spec-weight-label">Weight</span>
+                            <span class="spec-value" id="spec-weight">-</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label i18n" data-key="spec-material-label">Material</span>
+                            <span class="spec-value" id="spec-material">-</span>
+                        </div>
+                        <div class="spec-item" style="grid-column: span 2;">
+                            <span class="spec-label i18n" data-key="spec-sole-label">Sole Tech</span>
+                            <span class="spec-value" id="spec-sole">-</span>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="btn-primary i18n" data-key="btn-add-arsenal" id="p-detail-add">Add to
+                            Arsenal</button>
+                        <button class="btn-secondary i18n" data-key="btn-buy-now"
+                            onclick="document.getElementById('checkout-btn').click()">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="glass footer-section">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="logo font-orbitron">AURA</div>
+                    <p class="i18n" data-key="hero-desc">Experience the first footwear ecosystem integrated with
+                        Biometric Sync and Terrain Shifting technology.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 class="font-orbitron i18n" data-key="footer-quick-links">Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html" class="i18n" data-key="link-home">Home</a></li>
+                        <li><a href="index.html#collection" class="i18n" data-key="nav-collection">Collection</a></li>
+                        <li><a href="index.html#aura-scan" class="i18n" data-key="nav-aura-scan">Aura-Scan</a></li>
+                        <li><a href="about-us.html" class="i18n" data-key="link-about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="font-orbitron i18n" data-key="footer-support">Support</h4>
+                    <ul>
+                        <li><a href="privacy-policy.html" class="i18n" data-key="link-privacy">Privacy Policy</a></li>
+                        <li><a href="terms-of-service.html" class="i18n" data-key="link-terms">Terms of Service</a></li>
+                        <li><a href="refund-policy.html" class="i18n" data-key="link-refund">Refund Policy</a></li>
+                        <li><a href="contact-us.html" class="i18n" data-key="link-contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar glass" id="cart-sidebar">
+        <h2 class="font-orbitron i18n" data-key="cart-title">Your Arsenal</h2>
+        <div id="cart-items" style="margin: 30px 0; max-height: 60vh; overflow-y: auto;">
+            <p class="i18n" data-key="cart-empty" style="color: var(--text-secondary); text-align: center;">Your cart is
+                void.</p>
+        </div>
+        <div style="border-top: 1px solid var(--glass-border); padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <span class="i18n" data-key="cart-total-label">Total Credits:</span>
+                <span id="cart-total" style="color: var(--accent-cyan); font-weight: bold;">$0</span>
+            </div>
+            <button class="btn-primary i18n" data-key="cart-btn-checkout" style="width: 100%;"
+                id="checkout-btn">Initiate Checkout</button>
+        </div>
+        <button onclick="document.getElementById('cart-sidebar').classList.remove('active')"
+            style="margin-top: 20px; color: var(--text-secondary); background: none; border: none; cursor: pointer;">Close
+            Sidebar</button>
+    </aside>
+
+    <!-- Purchase Modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-content glass">
+            <h2 class="font-orbitron" style="margin-bottom: 25px;">Finalize Sync</h2>
+            <form id="checkout-form">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Holo-Mail (Email)" required>
+                <input type="text" placeholder="Quantum Address" required>
+                <button type="submit" class="btn-primary" style="width: 100%;">Process Payment</button>
+            </form>
+            <button onclick="document.getElementById('checkout-modal').classList.remove('active')"
+                style="background: transparent; border: none; color: var(--text-secondary); cursor: pointer; margin-top: 15px; width: 100%;">Return
+                to Collection</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
